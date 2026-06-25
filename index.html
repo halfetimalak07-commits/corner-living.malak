@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corner Living | Mobilier & Design d'Intérieur</title>
+    <style>
+        /* Réinitialisation et Polices */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #fcfbf9;
+            color: #2c2c2c;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background-color: #ffffff;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #1a1a1a;
+        }
+
+        .logo span {
+            color: #c9a076;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #c9a076;
+        }
+
+        /* Section Hero (Bannière Principale) */
+        .hero {
+            position: relative;
+            height: 80vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://ibb.co/2L18B3B') no-repeat center center/cover;
+            /* Note: Si l'image ci-dessus ne s'affiche pas à cause des restrictions d'hébergement, elle est configurée en fond */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        /* Fallback si l'image principale a besoin d'être affichée directement */
+        .hero-content {
+            max-width: 800px;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 40px;
+            border-radius: 4px;
+            backdrop-filter: blur(5px);
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 3px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 35px;
+            background-color: #c9a076;
+            color: white;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 2px;
+            transition: background 0.3s;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background-color: #b28a61;
+        }
+
+        /* Section Présentation / Galerie de Mobilier */
+        .container {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 50px;
+            letter-spacing: 2px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 2px;
+            background-color: #c9a076;
+            margin: 15px auto 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-img-container {
+            height: 350px;
+            overflow: hidden;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card-info {
+            padding: 25px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 400;
+            color: #1a1a1a;
+        }
+
+        .card-info p {
+            color: #777;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 18px;
+            color: #c9a076;
+            font-weight: 600;
+        }
+
+        /* Pied de page (Footer) */
+        footer {
+            background-color: #1a1a1a;
+            color: #aeaeae;
+            padding: 50px 5% 20px;
+            font-size: 14px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #333;
+            padding-bottom: 30px;
+        }
+
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p {
+            margin-bottom: 10px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            font-size: 12px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+            nav ul li {
+                margin: 0 15px;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Corner<span>Living</span></div>
+        <nav>
+            <ul>
+                <li><a href="#">Accueil</a></li>
+                <li><a href="#">Collection</a></li>
+                <li><a href="#">Le Concept</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Créer votre coin de vie idéal</h1>
+            <p>Découvrez notre sélection exclusive de mobilier design, alliant confort moderne et élégance intemporelle.</p>
+            <a href="#collection" class="btn">Explorer la collection</a>
+        </div>
+    </section>
+
+    <section class="container" id="collection">
+        <h2 class="section-title">Notre Collection Corner Living</h2>
+        
+        <div class="grid">
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/B55RnpjJ" alt="Mobilier Corner Living 1">
+                </div>
+                <div class="card-info">
+                    <h3>Le Salon Premium</h3>
+                    <p>Lignes épurées et confort absolu pour votre espace principal.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/ZpDBmwL9" alt="Mobilier Corner Living 2">
+                </div>
+                <div class="card-info">
+                    <h3>L'Assise Élégance</h3>
+                    <p>Un design unique qui s'intègre dans tous les intérieurs modernes.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/3m8PFrLq" alt="Mobilier Corner Living 3">
+                </div>
+                <div class="card-info">
+                    <h3>La Table Signature</h3>
+                    <p>Matériaux nobles et finitions soignées pour vos moments de partage.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/4n202gSc" alt="Mobilier Corner Living 4">
+                </div>
+                <div class="card-info">
+                    <h3>Le Fauteuil Lounge</h3>
+                    <p>Parfait pour créer un coin lecture chaleureux.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/zwfgvwf" alt="Mobilier Corner Living 5">
+                </div>
+                <div class="card-info">
+                    <h3>Éclairage & Ambiance</h3>
+                    <p>Sublimez vos meubles grâce à notre gamme de luminaires discrets.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-img-container">
+                    <img src="https://ibb.co/WwfFNQT" alt="Mobilier Corner Living 6">
+                </div>
+                <div class="card-info">
+                    <h3>L'Espace Minimaliste</h3>
+                    <p>Des modules pensés pour optimiser vos espaces avec goût.</p>
+                    <span class="price">Sur devis</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Corner Living</h4>
+                <p>Votre partenaire dans l'aménagement d'intérieurs d'exception.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <p>Email : contact@cornerliving.com</p>
+                <p>Téléphone : +33 (0)1 00 00 00 00</p>
+            </div>
+            <div class="footer-section">
+                <h4>Horaires</h4>
+                <p>Lundi - Samedi : 10:00 - 19:00</p>
+                <p>Dimanche : Fermé</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Corner Living. Tous droits réservés.
+        </div>
+    </footer>
+
+</body>
+</html>
